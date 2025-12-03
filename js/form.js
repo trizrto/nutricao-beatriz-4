@@ -24,6 +24,23 @@ function obtemPacienteDoFormulario(form) {
 
 }
 
-function montaTr(){
+function montaTr(paciente) {
+  var pacienteTr = document.createElement("Tr");
+  pacienteTr.classList.add("paciente");
 
+  pacienteTr.appendChild(montaTd(paciente.nome, "info-nome"));
+  pacienteTr.appendChild(montaTd(pacieente.peso, "info-peso"));
+  pacienteTr.appendChild(montaTd(pacieente.altura, "info-altura"));
+  pacienteTr.appendChild(montaTd(pacieente.gordura, "info-gordura"));
+  pacienteTr.appendChild(montaTd(pacieente.imc, "info-imc"));
+
+  return pacienteTr;
+}
+
+function montaTd(dado, classe){
+  var td = document.createElement("td");
+  td.textContent = dado;
+  td.classList.add(classe);
+
+  return td;
 }
